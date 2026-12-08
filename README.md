@@ -87,7 +87,7 @@ uv run --with pytest pytest -q
 ```
 
 **3. Inspect the saved results (no computation).** `results/` holds every result table (CSV), the paper figures
-(`results/figures/paper/`) and Supplementary Tables S1–S31 (`results/Supplementary_Tables.xlsx`, and one CSV per table in `results/supplementary_tables/`).
+(`results/figures/paper/`) and Supplementary Tables S1–S35 (`results/Supplementary_Tables.xlsx`, and one CSV per table in `results/supplementary_tables/`).
 
 **4. Rerun everything from the public data (about a day on an 8-core laptop with 14 GB RAM).** Downloads the
 data from GEO and figshare and regenerates every result, figure and supplementary table; approximate times are
@@ -123,7 +123,7 @@ Scanpy 1.12.4 and PyTorch 2.14 (CPU) on Linux.
 | `13_robustness.py` | singleton-only cells, exact family-level permutation p-values, Shen et al. benchmark protocol |
 | `14_figures.py` | publication figures `results/figures/paper/Fig1-7`, `FigS1-5` (PNG + PDF, 300 dpi) |
 | `15_typicality.py` | label-free local-density score vs labels |
-| `16_supplementary_tables.py` | `results/Supplementary_Tables.xlsx` (Tables S1–S31) and `results/supplementary_tables/*.csv`; run with `uv run --with openpyxl` |
+| `16_supplementary_tables.py` | `results/Supplementary_Tables.xlsx` (Tables S1–S35) and `results/supplementary_tables/*.csv`; run with `uv run --with openpyxl` |
 | `17_sensitivity.py` | main and fitness analyses on Harmony, Pearson-residual and scVI representations; `uv run --with harmonypy --with scvi-tools` |
 | `18_marker_panel.py` | pre-specified proliferation/arrest/senescence/persister marker panel (Fig. S3) |
 | `19_gnn_sweep.py` | one-at-a-time GNN hyperparameter sweep -> `results/gnn_sweep.csv` |
@@ -140,6 +140,10 @@ Scanpy 1.12.4 and PyTorch 2.14 (CPU) on Linux.
 | `34_drug_unique_genes.py` | genes and Hallmark sets unique to one drug (vs the other drug arms), with pre-specified pathway tests |
 | `35_published_claims.py` | the pathway and HRD claims of Dai et al. (2024) re-scored in every arm incl. the untreated control, from their own supplementary data |
 | `36_inductive_preprocessing.py` | gene selection, scaling and PCA refitted on the training cells of each fold only; AUROC compared with the main pipeline (Table S31) |
+| `37_signature_atlas.py` | 2,570 published gene signatures (Hallmark, Gavish et al. meta-programmes, MSigDB CGP incl. 205 drug-response signatures) scored in every arm against expression-matched controls, depth-adjusted; signal beyond the fitness score (Tables S32–S33) |
+| `38_fitness_offset.py` | fitness-offset model: validation on synthetic data, then the drug-specific axis of each arm, its fitness-only null, transfer and genes/pathways (Tables S34–S35) |
+| `38b_null_calibration.py` | calibration of the fitness-only null on synthetic data (Table S34) |
+| `39_figures_new.py` | figures for the signature atlas and the fitness-offset model |
 
 Every metric row is appended to `results/results.csv` with the hash of the configuration that produced it.
 
@@ -168,6 +172,26 @@ sister_ceiling(auroc=0.74, concordance=c, prevalence=0.09)
 show it is too narrow, so for the numbers you report use the refitting interval of
 `scripts/28_delta_refit_bootstrap.py`. `persist.simulate` generates synthetic experiments with a known answer, and
 `persist.design` says how many families an experiment needs to resolve a given gain. Tests: `tests/test_fitadj.py`.
+
+### Finding the drug-specific state (`persist.contrast`)
+
+The gain above says *how much* a drug-arm predictor adds to fitness. The fitness-offset model estimates *what* it
+adds: a logistic model on the drug arm with the fitness model's logit as an (almost unpenalised) offset, so its
+weights point along the state that predicts survival of the drug among cells of equal fitness.
+
+```python
+from persist.contrast import drug_specific_axis, fitness_only_null
+
+res, W = drug_specific_axis(X, y, families, arms, control="Control", return_weights=True)
+res[["arm", "auroc_fitness", "auroc_naive", "auroc_specific", "auroc_specific_on_control"]]
+W["Olaparib"]["specific"]           # drug-specific weights (standardised features)
+
+# the fitness model is estimated, so some fitness leaks into the drug-specific score;
+# compare it with this null rather than with 0.5
+fitness_only_null(X, y, families, arms, n_null=50)
+```
+
+Tests: `tests/test_contrast.py` (the offset model recovers the true drug axis in simulated data).
 
 ## Key design decisions
 * **Labels** come from the authors' `cell_info` (`drugSens`): counts match the paper exactly (29,540 / 3,102). `NA` cells (no lineage label) are excluded, not treated as negatives. `pre-sensitive` includes *partial* lineage matches, which is one source of label noise.

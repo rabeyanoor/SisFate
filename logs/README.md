@@ -31,3 +31,6 @@ the configuration that produced it.
 | `published_claims.log` | `35_published_claims.py` | the original study's pathway and HRD findings, re-scored |
 | `inductive_preprocessing.log` | `36_inductive_preprocessing.py` | preprocessing fitted on training cells only, against the main pipeline |
 | `three_level_multitask_abandoned.log`, `three_level_penalty_grid_partial.log` | `33_three_level_decomposition.py` (earlier version) | the multi-task model described in Methods and not used, because its penalties rather than the data set the split |
+| `37_signature_atlas.log` | `37_signature_atlas.py` | signature atlas, depth-adjusted (December 2026) |
+| `38_sim.log`, `38_real.log` | `38_fitness_offset.py` | fitness-offset model: synthetic validation (`--sim-only`), then ReSisTrace with the fitness-only null (`--skip-sim`) |
+| `38b_null_calibration.log` | `38b_null_calibration.py` | calibration of the fitness-only null on synthetic data |

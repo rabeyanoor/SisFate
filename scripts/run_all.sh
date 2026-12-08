@@ -84,4 +84,9 @@ done
 # ---- summaries, figures and supplementary tables
 for cc in keep regress regress_all; do $PY scripts/11_summarize.py --cc-mode $cc; done
 $PY scripts/14_figures.py                   # results/figures/paper/*.png|pdf and plos/*.tif
-uv run --with openpyxl python scripts/16_supplementary_tables.py   # results/Supplementary_Tables.xlsx (S1-S31)
+# ---- signature atlas and fitness-offset model                                 ~2 h
+$PY scripts/37_signature_atlas.py
+$PY scripts/38_fitness_offset.py
+$PY scripts/38b_null_calibration.py
+$PY scripts/39_figures_new.py
+uv run --with openpyxl python scripts/16_supplementary_tables.py   # results/Supplementary_Tables.xlsx (S1-S35)

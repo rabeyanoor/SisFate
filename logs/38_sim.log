@@ -1,0 +1,15 @@
+01:30:22 INFO offset | b=0.0 done
+01:43:22 INFO offset | b=0.05 done
+01:57:25 INFO offset | b=0.1 done
+02:08:15 INFO offset | b=0.15 done
+02:19:40 INFO offset | b=0.2 done
+02:32:53 INFO offset | b=0.25 done
+       auroc_naive        auroc_fitness        auroc_specific        auroc_specific_on_control        cos_naive_true_drug_axis        cos_specific_true_drug_axis        cos_specific_true_fitness_axis       
+              mean    std          mean    std           mean    std                      mean    std                     mean    std                        mean    std                           mean    std
+b_true                                                                                                                                                                                                        
+0.00         0.727  0.011         0.726  0.010          0.533  0.012                     0.499  0.014                    0.008  0.037                       0.047  0.305                          0.146  0.058
+0.05         0.726  0.008         0.724  0.008          0.528  0.021                     0.497  0.012                    0.072  0.040                       0.315  0.251                          0.112  0.062
+0.10         0.727  0.012         0.723  0.011          0.544  0.019                     0.499  0.009                    0.179  0.032                       0.572  0.198                          0.102  0.062
+0.15         0.728  0.009         0.720  0.010          0.553  0.016                     0.496  0.011                    0.244  0.041                       0.729  0.160                          0.076  0.054
+0.20         0.738  0.011         0.722  0.010          0.579  0.019                     0.494  0.007                    0.342  0.040                       0.867  0.060                          0.051  0.075
+0.25         0.743  0.010         0.720  0.010          0.596  0.020                     0.492  0.008                    0.406  0.036                       0.887  0.065                          0.040  0.068

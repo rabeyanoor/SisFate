@@ -43,3 +43,6 @@ zenodo_data/
 
 # Local editor state
 .history/
+
+# Manuscript drafts, cover letters and submission files: kept locally, not on GitHub
+/paper/

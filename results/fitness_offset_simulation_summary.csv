@@ -1,0 +1,9 @@
+,auroc_naive,auroc_naive,auroc_fitness,auroc_fitness,auroc_specific,auroc_specific,auroc_specific_on_control,auroc_specific_on_control,cos_naive_true_drug_axis,cos_naive_true_drug_axis,cos_specific_true_drug_axis,cos_specific_true_drug_axis,cos_specific_true_fitness_axis,cos_specific_true_fitness_axis
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+b_true,,,,,,,,,,,,,,
+0.0,0.727,0.011,0.726,0.01,0.533,0.012,0.499,0.014,0.008,0.037,0.047,0.305,0.146,0.058
+0.05,0.726,0.008,0.724,0.008,0.528,0.021,0.497,0.012,0.072,0.04,0.315,0.251,0.112,0.062
+0.1,0.727,0.012,0.723,0.011,0.544,0.019,0.499,0.009,0.179,0.032,0.572,0.198,0.102,0.062
+0.15,0.728,0.009,0.72,0.01,0.553,0.016,0.496,0.011,0.244,0.041,0.729,0.16,0.076,0.054
+0.2,0.738,0.011,0.722,0.01,0.579,0.019,0.494,0.007,0.342,0.04,0.867,0.06,0.051,0.075
+0.25,0.743,0.01,0.72,0.01,0.596,0.02,0.492,0.008,0.406,0.036,0.887,0.065,0.04,0.068

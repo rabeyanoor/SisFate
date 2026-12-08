@@ -1,0 +1,68 @@
+03:16:18 INFO atlas | 2570 gene sets kept (205 drug-response signatures)
+03:16:19 INFO atlas | 0/2570
+03:25:04 INFO atlas | 500/2570
+03:33:51 INFO atlas | 1000/2570
+03:43:32 INFO atlas | 1500/2570
+03:53:42 INFO atlas | 2000/2570
+04:03:49 INFO atlas | 2500/2570
+            arm            group  n_sets  pearson_drug_vs_control  slope_control_on_drug  n_informative  frac_informative_same_sign_in_control  median_resid_over_raw  n_drug_specific_fdr05  max_abs_auroc_minus_half
+0   Carboplatin              all    2570                    0.676                  0.800            257                                  0.984                  0.362                     79                     0.111
+1   Carboplatin  drug_signatures     205                    0.760                  0.913             36                                  1.000                  0.358                      6                     0.098
+2   Carboplatin         hallmark      49                    0.765                  0.915              5                                  1.000                  0.179                      0                     0.081
+3   Carboplatin              3ca      39                    0.846                  0.924              8                                  1.000                  0.420                      1                     0.097
+4      Olaparib              all    2570                    0.638                  0.751            224                                  0.982                  0.393                    178                     0.106
+5      Olaparib  drug_signatures     205                    0.691                  0.848             29                                  1.000                  0.420                     14                     0.106
+6      Olaparib         hallmark      49                    0.785                  1.000              5                                  1.000                  0.346                      0                     0.089
+7      Olaparib              3ca      39                    0.831                  1.052              6                                  1.000                  0.292                      0                     0.075
+8            NK              all    2570                    0.716                  0.910            248                                  0.996                  0.350                     54                     0.095
+9            NK  drug_signatures     205                    0.779                  1.047             27                                  1.000                  0.353                      4                     0.089
+10           NK         hallmark      49                    0.825                  0.979              8                                  1.000                  0.315                      0                     0.091
+11           NK              3ca      39                    0.816                  1.071              7                                  1.000                  0.381                      0                     0.095
+           arm   variant  n_up  n_dn  frac_up_above_half  frac_dn_below_half
+0  Carboplatin  adjusted    15    13                0.20                0.54
+1  Carboplatin       raw    15    13                0.07                1.00
+2     Olaparib  adjusted    15    13                0.27                0.31
+3     Olaparib       raw    15    13                0.07                1.00
+4           NK  adjusted    15    13                0.33                0.46
+5           NK       raw    15    13                0.00                1.00
+6      Control  adjusted    15    13                0.27                0.62
+7      Control       raw    15    13                0.07                1.00
+
+Carboplatin: 79 sets stronger under the drug than without (FDR<0.05); top 10:
+     collection                                        set  auroc_Carboplatin  auroc_Control  auroc_resid_Carboplatin  excess_Carboplatin
+1702        cgp  NIKOLSKY_BREAST_CANCER_20Q12_Q13_AMPLICON              0.545          0.471                    0.562               0.074
+1184        cgp                    KIM_WT1_TARGETS_12HR_DN              0.452          0.526                    0.471               0.073
+2347        cgp             WANG_RESPONSE_TO_BEXAROTENE_DN              0.461          0.533                    0.465               0.072
+670         cgp            ENK_UV_RESPONSE_KERATINOCYTE_DN              0.445          0.516                    0.426               0.072
+590         cgp                   DELACROIX_RAR_TARGETS_DN              0.438          0.510                    0.439               0.072
+282         cgp          BORCZUK_MALIGNANT_MESOTHELIOMA_UP              0.468          0.538                    0.462               0.070
+1443        cgp               MALONEY_RESPONSE_TO_17AAG_DN              0.484          0.553                    0.479               0.069
+2356        cgp                 WANG_TUMOR_INVASIVENESS_UP              0.492          0.560                    0.453               0.068
+680         cgp                          FARDIN_HYPOXIA_11              0.502          0.434                    0.552               0.068
+331         cgp              BROWNE_HCMV_INFECTION_14HR_UP              0.459          0.527                    0.509               0.067
+
+Olaparib: 178 sets stronger under the drug than without (FDR<0.05); top 10:
+     collection                                               set  auroc_Olaparib  auroc_Control  auroc_resid_Olaparib  excess_Olaparib
+2473        cgp  YAO_TEMPORAL_RESPONSE_TO_PROGESTERONE_CLUSTER_17           0.467          0.564                 0.450            0.096
+2034        cgp                           SENESE_HDAC1_TARGETS_DN           0.513          0.421                 0.517            0.092
+1276        cgp                               LEE_BMP2_TARGETS_UP           0.512          0.428                 0.550            0.084
+768         cgp                GARCIA_TARGETS_OF_FLI1_AND_DAX1_UP           0.518          0.436                 0.532            0.082
+454         cgp              CHEN_NEUROBLASTOMA_COPY_NUMBER_GAINS           0.546          0.464                 0.548            0.082
+329         cgp                     BROWNE_HCMV_INFECTION_12HR_UP           0.464          0.541                 0.475            0.077
+1146        cgp                         KARLSSON_TGFB1_TARGETS_UP           0.495          0.571                 0.471            0.076
+1974        cgp                              SANCHEZ_MDM2_TARGETS           0.502          0.429                 0.530            0.073
+2011        cgp          SCHLOSSER_MYC_TARGETS_REPRESSED_BY_SERUM           0.496          0.568                 0.481            0.072
+860         cgp      GRAESSMANN_RESPONSE_TO_MC_AND_DOXORUBICIN_DN           0.485          0.556                 0.471            0.071
+
+NK: 54 sets stronger under the drug than without (FDR<0.05); top 10:
+     collection                                               set  auroc_NK  auroc_Control  auroc_resid_NK  excess_NK
+2473        cgp  YAO_TEMPORAL_RESPONSE_TO_PROGESTERONE_CLUSTER_17     0.483          0.564           0.470      0.081
+1785        cgp            PEDERSEN_METASTASIS_BY_ERBB2_ISOFORM_5     0.476          0.546           0.476      0.070
+1061        cgp    IVANOVA_HEMATOPOIESIS_STEM_CELL_AND_PROGENITOR     0.503          0.434           0.523      0.069
+2282        cgp                    VANTVEER_BREAST_CANCER_ESR1_DN     0.483          0.551           0.468      0.068
+1221        cgp                       KRIEG_HYPOXIA_NOT_VIA_KDM3A     0.442          0.509           0.463      0.067
+2030        cgp                 SEKI_INFLAMMATORY_RESPONSE_LPS_UP     0.455          0.522           0.504      0.067
+1143        cgp                  KAN_RESPONSE_TO_ARSENIC_TRIOXIDE     0.466          0.531           0.479      0.065
+2096        cgp                       SMID_BREAST_CANCER_BASAL_UP     0.494          0.559           0.447      0.065
+2469        cgp  YAO_TEMPORAL_RESPONSE_TO_PROGESTERONE_CLUSTER_13     0.497          0.561           0.484      0.064
+649         cgp                DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP     0.498          0.561           0.456      0.063

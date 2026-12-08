@@ -233,6 +233,31 @@ _optional = {
         "all fitted on training cells only (inductive); within-arm five-fold cross-validation (same folds) and "
         "the fitness model (control arm -> each drug arm).",
     ),
+    "S32_signature_atlas": (
+        ["signature_atlas.csv"],
+        "2,570 gene sets (MSigDB Hallmark, Gavish et al. malignant meta-programmes, MSigDB C2 CGP) scored on the "
+        "labelled pre-treatment cells: AUROC per arm for the depth-adjusted score (auroc_*) and the plain mean "
+        "z-score (auroc_raw_*); AUROC beyond the fitness score within each drug arm (auroc_resid_*); excess of "
+        "the drug-arm over the control-arm signal with one-sided Hanley-McNeil z test and BH FDR. "
+        "drug_signature flags the published drug-response signatures.",
+    ),
+    "S33_signature_atlas_summary": (
+        ["signature_atlas_summary.csv", "signature_atlas_resistance_direction.csv"],
+        "Agreement between drug-arm and control-arm AUROC across gene sets by collection and arm; direction of "
+        "published resistance-up and resistance-down signatures, depth-adjusted and raw.",
+    ),
+    "S34_offset_simulation": (
+        ["fitness_offset_simulation.csv", "fitness_offset_null_calibration.csv"],
+        "Fitness-offset model on synthetic sister experiments (25 per true drug-specific effect b): AUROC of "
+        "naive, fitness and drug-specific scores, cosine of fitted weights with the true drug and fitness axes; "
+        "calibration of the fitness-only null.",
+    ),
+    "S35_offset_resistrace": (
+        ["fitness_offset_resistrace.csv", "fitness_offset_transfer.csv", "fitness_offset_axis_cosines.csv"],
+        "Fitness-offset model on ReSisTrace (50 principal components): AUROC of naive, fitness, offset and "
+        "drug-specific scores per drug arm and preprocessing variant, with the fitness-only null (50 replicates); "
+        "transfer of each arm's drug-specific axis to the labels of every arm; cosines between axes.",
+    ),
 }
 for name, (files, desc) in _optional.items():
     frames = []
