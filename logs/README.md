@@ -7,6 +7,8 @@ the configuration that produced it.
 
 | Log | Script | What it ran |
 |---|---|---|
+| `01_build_anndata.log` | `01_build_anndata.py` | AnnData objects per sample, rebuilt from the raw counts (December 2026) |
+| `02_preprocess.log` | `02_preprocess.py` | preprocessing rerun, `keep` and `regress_all` variants (December 2026) |
 | `baselines_keep.log`, `baselines_regress.log`, `baselines_regress_all.log` | `04_baselines.py` | logistic, covariate-only, gene-level and graph-smoothed models, for the three preprocessing variants |
 | `tuned_keep.log`, `tuned_regress.log`, `tuned_regress_all.log` | `04_baselines.py` | logistic regression with tuned regularisation and number of components |
 | `catboost_keep.log`, `catboost_pca_keep.log`, `catboost_hvg_keep.log` | `04_baselines.py` | gradient boosting (CatBoost) |

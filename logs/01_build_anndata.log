@@ -1,0 +1,64 @@
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:19:13 INFO build | Carboplatin_1_pre: 5057 cells x 30035 genes
+01:19:13 INFO build | Carboplatin_1_post: 1508 cells x 0 genes
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:23:55 INFO build | Carboplatin_2_pre: 4882 cells x 30347 genes
+01:23:56 INFO build | Carboplatin_2_post: 1852 cells x 0 genes
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:28:04 INFO build | Olaparib_1_pre: 5239 cells x 30262 genes
+01:28:05 INFO build | Olaparib_1_post: 8753 cells x 0 genes
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:32:10 INFO build | Olaparib_2_pre: 5218 cells x 30757 genes
+01:32:10 INFO build | Olaparib_2_post: 1297 cells x 0 genes
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:36:49 INFO build | NK_1_pre: 4929 cells x 30418 genes
+01:36:49 INFO build | NK_1_post: 5449 cells x 0 genes
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:48:45 INFO build | NK_2_pre: 6947 cells x 30633 genes
+01:48:46 INFO build | NK_2_post: 5527 cells x 0 genes
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:51:41 INFO build | Control_1_pre: 2738 cells x 28894 genes
+01:51:42 INFO build | Control_1_post: 8910 cells x 0 genes
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+01:54:07 INFO build | Control_2_pre: 2001 cells x 29431 genes
+01:54:07 INFO build | Control_2_post: 7417 cells x 0 genes

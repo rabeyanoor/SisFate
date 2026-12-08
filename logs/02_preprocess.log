@@ -1,0 +1,23 @@
+01:55:30 INFO preprocess | 34353 genes in the union of 8 samples
+01:58:05 INFO preprocess | pass1 Carboplatin_1_pre: 5057 cells; phase {'G2M': 2593, 'G1': 1285, 'S': 1179}
+01:59:10 INFO preprocess | pass1 Carboplatin_2_pre: 4882 cells; phase {'G2M': 2307, 'S': 1291, 'G1': 1284}
+01:59:43 INFO preprocess | pass1 Control_1_pre: 2738 cells; phase {'G2M': 1370, 'G1': 766, 'S': 602}
+02:00:07 INFO preprocess | pass1 Control_2_pre: 2001 cells; phase {'G2M': 992, 'G1': 506, 'S': 503}
+02:01:08 INFO preprocess | pass1 NK_1_pre: 4929 cells; phase {'G2M': 2901, 'G1': 1365, 'S': 663}
+02:02:21 INFO preprocess | pass1 NK_2_pre: 6947 cells; phase {'G2M': 3906, 'G1': 2026, 'S': 1015}
+02:03:31 INFO preprocess | pass1 Olaparib_1_pre: 5239 cells; phase {'G2M': 2581, 'G1': 1410, 'S': 1248}
+02:04:25 INFO preprocess | pass1 Olaparib_2_pre: 5218 cells; phase {'G2M': 2607, 'G1': 1409, 'S': 1202}
+02:04:29 INFO preprocess | 2000 HVGs, 5005 genes kept
+02:11:22 INFO preprocess | combined: 37011 cells x 5005 genes; labels {'pre-sensitive': 29540, np.str_('nan'): 4369, 'pre-resistant': 3102}
+... storing 'orig.ident' as categorical
+... storing 'drugSens' as categorical
+... storing 'sample' as categorical
+... storing 'gsm' as categorical
+... storing 'arm' as categorical
+... storing 'timepoint' as categorical
+... storing 'phase' as categorical
+... storing 'lineage_group' as categorical
+... storing 'state_cluster' as categorical
+02:16:27 INFO preprocess | wrote data/processed/pre_keep.h5ad (PC1-5 var ratio [0.04100000113248825, 0.03400000184774399, 0.028999999165534973, 0.026000000536441803, 0.023000000044703484])
+... storing 'state_cluster' as categorical
+02:23:33 INFO preprocess | wrote data/processed/pre_regress_all.h5ad (PC1-5 var ratio [0.03500000014901161, 0.03099999949336052, 0.026000000536441803, 0.019999999552965164, 0.017000000923871994])
